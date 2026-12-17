@@ -1,0 +1,17 @@
+#!/bin/bash
+set -e
+
+# ZWRT 编译配置
+TARGET_BOARD=x86_64
+TARGET_PROFILE=generic
+
+echo "开始编译 ZWRT"
+apt update
+apt install -y build-essential libncurses-dev bison flex libssl-dev libelf-dev git curl wget
+
+git clone https://github.com/ZWRT/ZWRT.git
+cd ZWRT
+./scripts/feeds update -a
+./scripts/feeds install -a
+make defconfig
+make -j$(nproc)
