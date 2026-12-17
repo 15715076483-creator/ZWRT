@@ -1,4 +1,5 @@
 name: Build ZWRT F7005
+
 on:
   workflow_dispatch:
 
@@ -8,6 +9,13 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+
+      # 放在这里！和上面Checkout source同级
+      - name: Checkout ZWRT source
+        uses: actions/checkout@v4
+        with:
+          repository: ZWRT/ZWRT
+          path: ZWRT
 
       - name: Build firmware
         run: |
