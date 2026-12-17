@@ -9,8 +9,8 @@ echo "开始编译 ZWRT"
 sudo apt update
 sudo apt install -y build-essential libncurses-dev bison flex libssl-dev libelf-dev git curl wget
 
-# 使用ghproxy加速github拉取，避免username弹窗
-git clone https://mirror.ghproxy.com/https://github.com/ZWRT/ZWRT.git
+# git协议克隆，规避https鉴权 + ghproxy DNS解析失败
+git clone git://github.com/ZWRT/ZWRT.git
 cd ZWRT
 ./scripts/feeds update -a
 ./scripts/feeds install -a
