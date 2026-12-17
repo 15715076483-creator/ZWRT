@@ -1,4 +1,4 @@
-name: Build ZWRT F7005
+name: Build ZWRT F7005MV3
 
 on:
   workflow_dispatch:
@@ -10,20 +10,20 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      # 放在这里！和上面Checkout source同级
+      # 改成 fxfall/ZWRT，F7005MV3源码
       - name: Checkout ZWRT source
         uses: actions/checkout@v4
         with:
-          repository: ZWRT/ZWRT
+          repository: fxfall/ZWRT
           path: ZWRT
 
       - name: Build firmware
         run: |
           chmod +x ./ci.sh
-          ./ci.sh build f7005
+          ./ci.sh build f7005mv3
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ZWRT-F7005-firmware
+          name: ZWRT-F7005MV3-firmware
           path: ./bin/
