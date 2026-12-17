@@ -1,1 +1,21 @@
+name: Build ZWRT F7005
+on:
+  workflow_dispatch:
 
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build firmware
+        run: |
+          chmod +x ./ci.sh
+          ./ci.sh build f7005
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ZWRT-F7005-firmware
+          path: ./bin/
